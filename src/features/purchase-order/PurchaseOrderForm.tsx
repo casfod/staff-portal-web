@@ -163,7 +163,7 @@ const PurchaseOrderForm: React.FC<PurchaseOrderFormProps> = ({
   const { data: usersData, isLoading: isLoadingUsers } = useUsers({ limit: 1000 });
   const { data: vendorsData, isLoading: isLoadingVendors } = useVendors({
     page: 1,
-    limit: 1000,
+    limit: 200,
   });
 
   // Memoized data - handle both possible response structures
