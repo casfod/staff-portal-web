@@ -4,6 +4,7 @@ import toast from 'react-hot-toast';
 import { useNavigate } from 'react-router-dom';
 import {
   IPaymentVoucher,
+  IPaymentVoucherPayload,
   IPaymentVouchersListResponse,
   IPaymentVoucherStatsResponse,
   IHookError,
@@ -81,7 +82,7 @@ export const useSavePaymentVoucher = () => {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const mutation = useMutation({
-    mutationFn: (data: Partial<IPaymentVoucher>) => savePaymentVouchersApi(data),
+    mutationFn: (data: IPaymentVoucherPayload) => savePaymentVouchersApi(data),
 
     onSuccess: data => {
       if (data.statusCode === 201) {
@@ -120,7 +121,7 @@ export const useSendPaymentVoucher = () => {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const mutation = useMutation({
-    mutationFn: ({ data }: { data: Partial<IPaymentVoucher> }) => sendPaymentVouchersApi(data),
+    mutationFn: ({ data }: { data: IPaymentVoucherPayload }) => sendPaymentVouchersApi(data),
 
     onSuccess: data => {
       if (data.statusCode === 201) {
@@ -155,7 +156,7 @@ export const useUpdatePaymentVoucher = (voucherId: string) => {
   const queryClient = useQueryClient();
 
   const mutation = useMutation({
-    mutationFn: ({ data }: { data: Partial<IPaymentVoucher> }) =>
+    mutationFn: ({ data }: { data: IPaymentVoucherPayload }) =>
       updatePaymentVoucherApi(voucherId, data),
 
     onSuccess: data => {

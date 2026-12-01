@@ -1,6 +1,7 @@
 // src/services/apiPaymentVoucher.ts
 import {
   IPaymentVoucher,
+  IPaymentVoucherPayload,
   IPaymentVouchersListResponse,
   IPaymentVoucherSingleResponse,
   IPaymentVoucherStatsResponse,
@@ -46,7 +47,7 @@ export const getPaymentVoucherStats = async function () {
   }
 };
 
-export const savePaymentVouchers = async function (data: Partial<IPaymentVoucher>) {
+export const savePaymentVouchers = async function (data: IPaymentVoucherPayload) {
   try {
     const response = await apiClient.post<IPaymentVoucherSingleResponse>(
       `/finance/payment-vouchers/save`,
@@ -58,7 +59,7 @@ export const savePaymentVouchers = async function (data: Partial<IPaymentVoucher
   }
 };
 
-export const sendPaymentVouchers = async function (data: Partial<IPaymentVoucher>) {
+export const sendPaymentVouchers = async function (data: IPaymentVoucherPayload) {
   try {
     const response = await apiClient.post<IPaymentVoucherSingleResponse>(
       `/finance/payment-vouchers`,
@@ -84,7 +85,7 @@ export const copyTo = async function (voucherId: string, data: CopyToData) {
 
 export const updatePaymentVoucher = async function (
   voucherId: string,
-  data: Partial<IPaymentVoucher>
+  data: IPaymentVoucherPayload
 ) {
   try {
     const response = await apiClient.patch<Partial<IPaymentVoucher>>(

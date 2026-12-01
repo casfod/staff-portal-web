@@ -1097,6 +1097,14 @@ export interface IPaymentVoucher {
   updatedAt: string;
 }
 
+export type IPaymentVoucherPayload = Omit<
+  Partial<IPaymentVoucher>,
+  'reviewedBy' | 'approvedBy'
+> & {
+  reviewedBy?: string | null;
+  approvedBy?: string | null;
+};
+
 export interface IPaymentVoucherStats {
   totalVouchers: number;
   totalApprovedVouchers: number;

@@ -32,6 +32,7 @@ import {
   IAccountCode,
   IUser,
   PaymentVoucherStatus,
+  IPaymentVoucherPayload,
 } from '../../interfaces';
 import { categories, accounts } from './pvConstant';
 
@@ -267,15 +268,7 @@ const PaymentVoucherForm: React.FC<PaymentVoucherFormProps> = ({ mode, initialDa
   );
 
   // Build submit data (matching AdvanceRequestForm pattern)
-  const buildSubmitData = useCallback((): Partial<IPaymentVoucher> => {
-    const reviewer = formData.reviewedBy
-      ? users.find((u: IUser) => u.id === formData.reviewedBy)
-      : undefined;
-
-    const approver = formData.approvedBy
-      ? users.find((u: IUser) => u.id === formData.approvedBy)
-      : undefined;
-
+  const buildSubmitData = useCallback((): IPaymentVoucherPayload => {
     return {
       payingStation: formData.payingStation,
       payTo: formData.payTo,
@@ -295,10 +288,10 @@ const PaymentVoucherForm: React.FC<PaymentVoucherFormProps> = ({ mode, initialDa
       organisationalChartOfAccount: formData.organisationalChartOfAccount,
       chartOfAccountCode: formData.chartOfAccountCode,
       note: formData.note,
-      reviewedBy: reviewer,
-      approvedBy: approver,
+      reviewedBy: formData.reviewedBy,
+      approvedBy: formData.approvedBy,
     };
-  }, [formData, users]);
+  }, [formData]);
 
   // Submit handlers (matching AdvanceRequestForm patterns)
   const handleSave = useCallback(
